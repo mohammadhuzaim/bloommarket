@@ -395,8 +395,8 @@ export function AuthPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-brand-border bg-brand-deep text-white p-5 text-xs sm:text-sm space-y-2">
-            <p className="font-bold text-brand-leaf uppercase tracking-wider text-xs">
+          <div className="rounded-2xl border border-brand-gold/50 woven-surface text-brand-cream p-5 text-xs sm:text-sm space-y-2 shadow-card">
+            <p className="font-bold text-brand-goldLight uppercase tracking-wider text-xs">
               Suggested SIP Demo Flow
             </p>
             <ol className="list-decimal list-inside space-y-1 text-emerald-100/95">

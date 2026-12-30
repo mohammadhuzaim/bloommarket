@@ -24,6 +24,7 @@ import {
 import { useApp } from '../store/AppContext';
 import { ToastContainer } from './ToastContainer';
 import { getSavedLanguage, Language, saveLanguage, startLanguageObserver } from '../i18n/kannada';
+import { JasmineFlowerIcon, ToranaBorder } from './FloralOrnaments';
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const { currentUser, state, logout, resetDemoData, markNotificationsRead } = useApp();
@@ -84,17 +85,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col bg-brand-cream text-brand-ink">
       {/* Subtle Prototype Banner */}
-      <div className="no-print bg-brand-dark text-emerald-100 text-[11px] sm:text-xs py-1.5 px-4">
+      <div className="no-print bg-brand-woodDark text-brand-cream text-[11px] sm:text-xs py-1.5 px-4">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="inline-block h-2 w-2 rounded-full bg-brand-leaf animate-pulse" />
+            <span className="inline-block h-2 w-2 rounded-full bg-brand-marigold" />
             <span>
-              <strong className="text-white">SIP Prototype Demo Mode:</strong> Sample Udupi users, indicative market prices, simulated agreements &amp; forecasts stored locally.
+              <strong className="text-brand-goldLight">SIP Prototype Demo Mode:</strong> Sample Udupi users, indicative market prices, simulated agreements &amp; forecasts stored locally.
             </span>
           </div>
           <button
             onClick={resetDemoData}
-            className="inline-flex items-center gap-1 text-emerald-200 hover:text-white underline underline-offset-2 font-medium"
+            className="inline-flex items-center gap-1 text-brand-goldLight hover:text-white underline underline-offset-2 font-medium"
             title="Reset all data back to initial Udupi sample dataset"
           >
             <RotateCcw className="h-3 w-3" />
@@ -103,32 +104,33 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </div>
 
-      {/* Main Header */}
-      <header className="no-print sticky top-0 z-40 border-b border-brand-border bg-white/95 backdrop-blur-md shadow-sm">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      {/* Main Header with traditional mango-leaf & marigold torana border */}
+      <header className="no-print sticky top-0 z-40 border-b border-brand-border bg-brand-ivory/95 backdrop-blur-md shadow-soft">
+        <ToranaBorder />
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink group">
-            <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-brand-deep flex items-center justify-center shadow-soft shrink-0 group-hover:bg-brand-dark transition-colors">
-              <Flower2 className="h-5 w-5 sm:h-6 sm:w-6 text-brand-leaf" />
+          <Link to="/" className="flex items-center gap-3 shrink-0 whitespace-nowrap group mr-2">
+            <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-brand-deep ring-2 ring-brand-gold/65 flex items-center justify-center shadow-soft shrink-0 text-brand-ivory group-hover:bg-brand-dark transition-colors">
+              <JasmineFlowerIcon size={20} />
             </div>
-            <div className="leading-tight min-w-0">
-              <span className="block font-display font-extrabold text-sm sm:text-lg text-brand-deep tracking-tight truncate">
+            <div className="flex flex-col justify-center shrink-0">
+              <span className="font-display font-bold text-base sm:text-lg xl:text-xl leading-none text-brand-deep tracking-tight whitespace-nowrap">
                 BloomMarket
               </span>
-              <span className="hidden sm:block text-[10px] font-medium text-gray-500 tracking-wide">
-                From Our Farms to Your Markets
+              <span className="hidden sm:block text-[10px] leading-tight mt-1 font-semibold text-brand-saffron tracking-wider uppercase whitespace-nowrap">
+                Hoovina Angadi • Udupi
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center gap-1">
+          <nav className="hidden xl:flex items-center gap-0.5 shrink-0">
             {navItems.map(({ to, label }) => (
               <NavLink
                 key={to}
                 to={to}
                 className={({ isActive }) =>
-                  `px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${
+                  `px-2 py-1.5 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-colors ${
                     isActive
                       ? 'bg-brand-soft text-brand-deep'
                       : 'text-gray-600 hover:bg-brand-cream hover:text-brand-deep'
@@ -141,7 +143,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <NavLink
               to="/about"
               className={({ isActive }) =>
-                `px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${
+                `px-2 py-1.5 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-colors ${
                   isActive
                     ? 'bg-brand-soft text-brand-deep'
                     : 'text-gray-600 hover:bg-brand-cream hover:text-brand-deep'
@@ -153,9 +155,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
+              data-no-translate="true"
               onClick={() => setLang((l) => (l === 'en' ? 'kn' : 'en'))}
               className={`h-9 px-2.5 sm:px-3 rounded-xl border flex items-center justify-center gap-1.5 text-xs font-bold transition-colors shrink-0 ${
                 lang === 'kn'
@@ -182,18 +185,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 {currentUser.role === 'farmer' && (
                   <Link
                     to="/listings/new"
-                    className="hidden md:inline-flex items-center gap-1.5 rounded-xl bg-brand-leaf/20 border border-brand-leaf/40 px-3 py-1.5 text-xs font-bold text-brand-deep hover:bg-brand-leaf/30 transition-colors"
+                    className="hidden md:inline-flex xl:hidden 2xl:inline-flex items-center gap-1.5 rounded-xl bg-brand-soft border border-brand-mid/30 px-3 py-1.5 text-xs font-bold text-brand-deep hover:bg-brand-creamDark transition-colors whitespace-nowrap shrink-0"
                   >
-                    <PlusCircle className="h-4 w-4" />
+                    <PlusCircle className="h-4 w-4 shrink-0" />
                     List Crop
                   </Link>
                 )}
 
                 <Link
                   to={dashboardPath}
-                  className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-brand-deep px-3.5 py-2 text-xs font-semibold text-white hover:bg-brand-dark transition-colors"
+                  className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-brand-deep px-3 py-2 text-xs font-semibold text-white hover:bg-brand-dark transition-colors whitespace-nowrap shrink-0"
                 >
-                  <LayoutDashboard className="h-4 w-4 text-brand-leaf" />
+                  <LayoutDashboard className="h-4 w-4 text-brand-goldLight shrink-0" />
                   Dashboard
                 </Link>
 
@@ -249,13 +252,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
                 <Link
                   to="/profile"
-                  className="hidden md:flex items-center gap-2 rounded-xl border border-brand-border bg-brand-cream/60 px-2.5 py-1.5 hover:border-brand-deep/30 transition-colors"
+                  className="hidden md:flex items-center gap-2 rounded-xl border border-brand-border bg-brand-cream/60 px-2 py-1.5 hover:border-brand-gold transition-colors shrink-0"
                   title="View profile"
                 >
-                  <div className="h-6 w-6 rounded-full bg-brand-deep text-white text-[11px] font-bold flex items-center justify-center">
+                  <div className="h-6 w-6 rounded-full bg-brand-deep text-white text-[11px] font-bold flex items-center justify-center shrink-0">
                     {currentUser.name.charAt(0)}
                   </div>
-                  <div className="text-left leading-tight max-w-[115px]">
+                  <div className="hidden 2xl:block text-left leading-tight max-w-[115px]">
                     <p className="text-xs font-bold text-brand-ink truncate">
                       {currentUser.role === 'buyer' && currentUser.companyName
                         ? currentUser.companyName
@@ -387,19 +390,25 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 animate-page-bloom">{children}</main>
 
       {/* Footer */}
-      <footer className="no-print border-t border-brand-border bg-brand-deep text-emerald-50 mt-16">
+      <footer className="no-print border-t border-brand-gold/50 woven-surface text-brand-cream mt-16">
+        <div className="kasavu-strip" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-2">
-            <div className="flex items-center gap-2.5 mb-3">
-              <div className="h-9 w-9 rounded-xl bg-white/10 flex items-center justify-center">
-                <Flower2 className="h-5 w-5 text-brand-leaf" />
+            <div className="flex items-center gap-3 mb-3">
+              <div className="h-10 w-10 rounded-full bg-brand-ivory ring-2 ring-brand-gold flex items-center justify-center text-brand-deep shrink-0">
+                <JasmineFlowerIcon size={22} />
               </div>
-              <span className="font-display font-extrabold text-lg text-white">
-                BloomMarket
-              </span>
+              <div className="min-w-0">
+                <span className="font-display font-bold text-xl text-brand-goldLight block leading-tight">
+                  BloomMarket
+                </span>
+                <span className="text-[10px] uppercase tracking-widest text-emerald-100/80 block mt-0.5">
+                  Hoovina Angadi • Coastal Karnataka
+                </span>
+              </div>
             </div>
             <p className="text-sm text-emerald-100/85 max-w-md leading-relaxed">
               "From Our Farms to Your Markets." Empowering Udupi's traditional floriculture growers in Shankarapura, Shirva, Innanje and Katapady with transparent pricing, assured buyback agreements, and direct buyer access.

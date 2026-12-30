@@ -140,11 +140,11 @@ export function DemandInsightsPage() {
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={CROP_DEMAND_INDEX} layout="vertical" margin={{ left: 20, right: 16 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5E1D4" />
-                <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 11 }} />
-                <YAxis type="category" dataKey="crop" width={105} tick={{ fontSize: 11, fill: '#374151' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5DAC0" />
+                <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 11, fill: '#6E5D4B' }} />
+                <YAxis type="category" dataKey="crop" width={105} tick={{ fontSize: 11, fill: '#4B3421' }} />
                 <Tooltip />
-                <Bar dataKey="Index" fill="#14532D" radius={[0, 6, 6, 0]} />
+                <Bar dataKey="Index" fill="#1B5E3A" radius={[0, 6, 6, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -158,14 +158,14 @@ export function DemandInsightsPage() {
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={SEASONAL_TREND} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5E1D4" />
-                <XAxis dataKey="month" tick={{ fontSize: 11 }} />
-                <YAxis tick={{ fontSize: 11 }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5DAC0" />
+                <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#6E5D4B' }} />
+                <YAxis tick={{ fontSize: 11, fill: '#6E5D4B' }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Line type="monotone" dataKey="Mallige" stroke="#14532D" strokeWidth={2.5} dot={{ r: 3 }} />
-                <Line type="monotone" dataKey="Marigold" stroke="#F97316" strokeWidth={2.5} dot={{ r: 3 }} />
-                <Line type="monotone" dataKey="Orchids" stroke="#9333EA" strokeWidth={2} dot={{ r: 3 }} />
+                <Line type="monotone" dataKey="Mallige" stroke="#1B5E3A" strokeWidth={2.5} dot={{ r: 3 }} />
+                <Line type="monotone" dataKey="Marigold" stroke="#E09F1F" strokeWidth={2.5} dot={{ r: 3 }} />
+                <Line type="monotone" dataKey="Orchids" stroke="#C46B7D" strokeWidth={2.5} dot={{ r: 3 }} />
               </LineChart>
             </ResponsiveContainer>
           </div>

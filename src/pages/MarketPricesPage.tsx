@@ -124,18 +124,18 @@ export function MarketPricesPage() {
               <AreaChart data={selected.history} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id="priceFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#22C55E" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#14532D" stopOpacity={0.02} />
+                    <stop offset="5%" stopColor="#E09F1F" stopOpacity={0.35} />
+                    <stop offset="95%" stopColor="#1B5E3A" stopOpacity={0.04} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5E1D4" />
-                <XAxis dataKey="date" tick={{ fontSize: 12, fill: '#4B5563' }} />
-                <YAxis tick={{ fontSize: 12, fill: '#4B5563' }} domain={['auto', 'auto']} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5DAC0" />
+                <XAxis dataKey="date" tick={{ fontSize: 12, fill: '#6E5D4B' }} />
+                <YAxis tick={{ fontSize: 12, fill: '#6E5D4B' }} domain={['auto', 'auto']} />
                 <Tooltip formatter={(val: number) => [formatINR(val), `Price / ${selected.unit}`]} />
                 <Area
                   type="monotone"
                   dataKey="price"
-                  stroke="#14532D"
+                  stroke="#1B5E3A"
                   strokeWidth={3}
                   fill="url(#priceFill)"
                 />

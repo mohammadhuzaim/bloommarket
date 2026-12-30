@@ -156,12 +156,12 @@ export function AdminDashboard() {
             <div className="h-72 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={supplyByCrop}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E1D4" />
-                  <XAxis dataKey="crop" tick={{ fontSize: 11, fill: '#4B5563' }} />
-                  <YAxis tick={{ fontSize: 11, fill: '#4B5563' }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E5DAC0" />
+                  <XAxis dataKey="crop" tick={{ fontSize: 11, fill: '#6E5D4B' }} />
+                  <YAxis tick={{ fontSize: 11, fill: '#6E5D4B' }} />
                   <Tooltip />
-                  <Bar dataKey="Supply" fill="#22C55E" radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="Demand" fill="#14532D" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="Supply" fill="#E09F1F" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="Demand" fill="#1B5E3A" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

@@ -55,6 +55,23 @@ const EXACT: Record<string, string> = {
   // Landing Page
   'Udupi GI-Tagged Floriculture Platform • Sample Demo': 'ಉಡುಪಿ ಜಿಐ-ಟ್ಯಾಗ್ ಪುಷ್ಪಕೃಷಿ ವೇದಿಕೆ • ಮಾದರಿ ಡೆಮೊ',
   'Empowering Farmers. Connecting Markets. Securing Futures.': 'ರೈತರ ಸಬಲೀಕರಣ. ಮಾರುಕಟ್ಟೆಗಳ ಸಂಪರ್ಕ. ಭವಿಷ್ಯದ ಭದ್ರತೆ.',
+  'From Our Gardens to Your Doorsteps': 'ನಮ್ಮ ತೋಟಗಳಿಂದ ನಿಮ್ಮ ಮನೆಬಾಗಿಲಿಗೆ',
+  'Connecting traditional flower growers with markets through trust, transparency and technology.':
+    'ನಂಬಿಕೆ, ಪಾರದರ್ಶಕತೆ ಮತ್ತು ತಂತ್ರಜ್ಞಾನದ ಮೂಲಕ ಸಾಂಪ್ರದಾಯಿಕ ಹೂವು ಬೆಳೆಗಾರರನ್ನು ಮಾರುಕಟ್ಟೆಗಳೊಂದಿಗೆ ಸಂಪರ್ಕಿಸುತ್ತಿದ್ದೇವೆ.',
+  'Explore Flowers': 'ಹೂವುಗಳನ್ನು ವೀಕ್ಷಿಸಿ',
+  'Join as Farmer': 'ರೈತರಾಗಿ ಸೇರಿ',
+  'Become a Buyer': 'ಖರೀದಿದಾರರಾಗಿ',
+  'Hoovina Angadi • Udupi & Shankarapura': 'ಹೂವಿನ ಅಂಗಡಿ • ಉಡುಪಿ ಮತ್ತು ಶಂಕರಪುರ',
+  'Hoovina Angadi • Udupi': 'ಹೂವಿನ ಅಂಗಡಿ • ಉಡುಪಿ',
+  'Hoovina Angadi • Coastal Karnataka': 'ಹೂವಿನ ಅಂಗಡಿ • ಕರಾವಳಿ ಕರ್ನಾಟಕ',
+  'Fresh GI-Tagged Udupi Mallige': 'ತಾಜಾ ಜಿಐ-ಟ್ಯಾಗ್ ಉಡುಪಿ ಮಲ್ಲಿಗೆ',
+  'Direct From Local Growers': 'ಸ್ಥಳೀಯ ಬೆಳೆಗಾರರಿಂದ ನೇರವಾಗಿ',
+  'Shankarapura, Shirva, Innanje & Katapady': 'ಶಂಕರಪುರ, ಶಿರ್ವ, ಇನ್ನಂಜೆ ಮತ್ತು ಕಾಟಪಾಡಿ',
+  'GI-tagged Shankarapura buds': 'ಜಿಐ-ಟ್ಯಾಗ್ ಶಂಕರಪುರ ಮೊಗ್ಗುಗಳು',
+  'Crimson & coastal garden blooms': 'ಕೆಂಪು ಮತ್ತು ಕರಾವಳಿ ತೋಟದ ಹೂವುಗಳು',
+  'Vibrant festival & garland flowers': 'ಹಬ್ಬ ಮತ್ತು ಹಾರಗಳ ಪ್ರಕಾಶಮಾನ ಹೂವುಗಳು',
+  'Fresh Morning Harvests': 'ತಾಜಾ ಬೆಳಗಿನ ಕೊಯ್ಲು',
+  'Traditional Flower Market Preview': 'ಸಾಂಪ್ರದಾಯಿಕ ಹೂವಿನ ಮಾರುಕಟ್ಟೆ ನೋಟ',
   "Mallige Connect is a digital floriculture marketplace connecting Udupi's traditional flower growers directly with domestic and international buyers through transparent pricing, assured buyback opportunities and smarter market access.":
     'ಬ್ಲೂಮ್‌ಮಾರ್ಕೆಟ್ ಉಡುಪಿಯ ಸಾಂಪ್ರದಾಯಿಕ ಹೂವು ಬೆಳೆಗಾರರನ್ನು ಪಾರದರ್ಶಕ ಬೆಲೆ, ಖಚಿತ ಮರುಖರೀದಿ ಅವಕಾಶಗಳು ಮತ್ತು ಉತ್ತಮ ಮಾರುಕಟ್ಟೆ ಪ್ರವೇಶದ ಮೂಲಕ ದೇಶೀಯ ಹಾಗೂ ಅಂತಾರಾಷ್ಟ್ರೀಯ ಖರೀದಿದಾರರೊಂದಿಗೆ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸುತ್ತದೆ.',
   "BloomMarket is a digital floriculture marketplace connecting Udupi's traditional flower growers directly with domestic and international buyers through transparent pricing, assured buyback opportunities and smarter market access.":
@@ -601,7 +618,7 @@ function translateString(raw: string): string {
 
 function processTextNode(node: Text, lang: Language) {
   const parent = node.parentElement;
-  if (!parent || SKIP_TAGS.has(parent.tagName)) return;
+  if (!parent || SKIP_TAGS.has(parent.tagName) || parent.closest('[data-no-translate]')) return;
 
   if (lang === 'kn') {
     if (!originalTextNodes.has(node)) {
@@ -621,7 +638,7 @@ function processTextNode(node: Text, lang: Language) {
 }
 
 function processElementAttrs(el: Element, lang: Language) {
-  if (SKIP_TAGS.has(el.tagName)) return;
+  if (SKIP_TAGS.has(el.tagName) || el.closest('[data-no-translate]')) return;
   const attrNames = ['placeholder', 'title', 'aria-label'];
   for (const name of attrNames) {
     const val = el.getAttribute(name);

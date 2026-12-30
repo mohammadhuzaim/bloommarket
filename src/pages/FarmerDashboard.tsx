@@ -212,13 +212,13 @@ export function FarmerDashboard() {
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={priceComparisonData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E1D4" />
-                  <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#4B5563' }} />
-                  <YAxis tick={{ fontSize: 11, fill: '#4B5563' }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E5DAC0" />
+                  <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#6E5D4B' }} />
+                  <YAxis tick={{ fontSize: 11, fill: '#6E5D4B' }} />
                   <Tooltip formatter={(v: number) => formatINR(v)} />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Bar dataKey="Market" fill="#CBD5E1" radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="Buyback" fill="#14532D" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="Market" fill="#C9A875" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="Buyback" fill="#1B5E3A" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

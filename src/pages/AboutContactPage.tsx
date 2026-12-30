@@ -33,21 +33,23 @@ export function AboutContactPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
       {/* Mission Hero */}
-      <div className="rounded-3xl bg-brand-deep text-white p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="rounded-3xl banana-leaf-wash border border-brand-gold/50 p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-card">
         <div className="lg:col-span-8 space-y-4">
-          <span className="badge bg-brand-leaf/20 text-brand-leaf border border-brand-leaf/30">
-            <Sprout className="h-3.5 w-3.5" />
+          <span className="badge bg-brand-ivory text-brand-deep border border-brand-gold/45">
+            <Sprout className="h-3.5 w-3.5 text-brand-mid" />
             About BloomMarket
           </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-brand-dark">
             Preserving Udupi's GI-Tagged Floriculture Heritage With Modern Trade Technology
           </h1>
-          <p className="text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-2xl">
+          <p className="text-sm sm:text-base text-brand-muted leading-relaxed max-w-2xl">
             Traditional Udupi Mallige growers across Shankarapura, Shirva, Innanje, and Katapady produce some of India's most fragrant jasmine buds. BloomMarket bridges small-scale family farms directly to domestic wholesalers and international exporters.
           </p>
         </div>
-        <div className="lg:col-span-4 rounded-2xl overflow-hidden border border-white/15 shadow-elevated">
-          <img src="/images/crop-udupi-mallige.jpg" alt="Udupi Mallige GI tagged jasmine" className="w-full h-auto object-cover" />
+        <div className="lg:col-span-4 rounded-2xl p-2 bg-gradient-to-br from-brand-goldLight to-brand-ivory border border-brand-gold/50 shadow-elevated">
+          <div className="rounded-xl overflow-hidden">
+            <img src="/images/crop-udupi-mallige.jpg" alt="Udupi Mallige GI tagged jasmine" className="w-full h-auto object-cover" />
+          </div>
         </div>
       </div>
 

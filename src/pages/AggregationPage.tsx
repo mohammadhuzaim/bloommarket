@@ -145,9 +145,9 @@ export function AggregationPage() {
                     <p className="text-lg sm:text-xl font-extrabold text-brand-ink">{pct}%</p>
                   </div>
                 </div>
-                <div className="h-3.5 w-full rounded-full bg-white border border-brand-border overflow-hidden">
+                <div className="h-3.5 w-full rounded-full bg-brand-ivory border border-brand-border overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-brand-deep to-brand-leaf transition-all duration-500"
+                    className="h-full rounded-full bg-gradient-to-r from-brand-deep via-brand-mid to-brand-marigold transition-all duration-500"
                     style={{ width: `${pct}%` }}
                   />
                 </div>

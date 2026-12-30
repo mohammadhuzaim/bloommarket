@@ -13,8 +13,8 @@ export function PaymentStatusBadge({ status }: { status: PaymentStatus }) {
 
 export function VerifiedBadge({ label = 'Verified' }: { label?: string }) {
   return (
-    <span className="badge bg-emerald-50 text-emerald-800 border border-emerald-200">
-      <ShieldCheck className="h-3.5 w-3.5 text-brand-leaf" />
+    <span className="badge bg-brand-soft text-brand-deep border border-brand-mid/30">
+      <ShieldCheck className="h-3.5 w-3.5 text-brand-mid" />
       {label}
     </span>
   );
@@ -22,8 +22,8 @@ export function VerifiedBadge({ label = 'Verified' }: { label?: string }) {
 
 export function IndicativeBadge({ label = 'Indicative (Demo)' }: { label?: string }) {
   return (
-    <span className="badge bg-amber-50 text-amber-800 border border-amber-200">
-      <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
+    <span className="badge bg-brand-marigoldSoft text-[#8E560E] border border-brand-marigold/40">
+      <AlertTriangle className="h-3.5 w-3.5 text-brand-goldDark" />
       {label}
     </span>
   );
@@ -31,8 +31,8 @@ export function IndicativeBadge({ label = 'Indicative (Demo)' }: { label?: strin
 
 export function GIBadge() {
   return (
-    <span className="badge bg-brand-deep text-white">
-      <Award className="h-3.5 w-3.5 text-brand-leaf" />
+    <span className="badge bg-brand-deep text-brand-goldLight border border-brand-gold/50">
+      <Award className="h-3.5 w-3.5 text-brand-marigold" />
       GI Tagged
     </span>
   );
@@ -40,8 +40,8 @@ export function GIBadge() {
 
 export function OrganicBadge() {
   return (
-    <span className="badge bg-lime-50 text-lime-800 border border-lime-200">
-      <Sprout className="h-3.5 w-3.5 text-lime-600" />
+    <span className="badge bg-[#EEF5E1] text-[#3F6212] border border-[#BFD599]">
+      <Sprout className="h-3.5 w-3.5 text-[#4D7C0F]" />
       Organic
     </span>
   );
@@ -55,10 +55,10 @@ export function PrototypeNotice({
   text: string;
 }) {
   return (
-    <div className="rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-xs sm:text-sm text-amber-900 flex items-start gap-3">
-      <AlertTriangle className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
+    <div className="rounded-xl border border-brand-marigold/45 bg-brand-marigoldSoft/70 px-4 py-3 text-xs sm:text-sm text-[#5C3A08] flex items-start gap-3">
+      <AlertTriangle className="h-4 w-4 text-brand-saffron mt-0.5 shrink-0" />
       <div>
-        <span className="font-semibold">{title}:</span> {text}
+        <span className="font-bold">{title}:</span> {text}
       </div>
     </div>
   );
