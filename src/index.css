@@ -1,0 +1,285 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-brand-cream text-brand-ink font-sans min-h-screen;
+  }
+  h1, h2, h3, h4, h5 {
+    @apply font-display tracking-tight text-brand-ink;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-deep px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition-all hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-leaf focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-leaf {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-leaf px-5 py-2.5 text-sm font-semibold text-brand-dark shadow-soft transition-all hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-brand-deep focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-brand-border bg-white px-5 py-2.5 text-sm font-semibold text-brand-ink shadow-sm transition-all hover:border-brand-deep/40 hover:bg-brand-creamDark/60 focus:outline-none focus:ring-2 focus:ring-brand-leaf disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 transition-all hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-400;
+  }
+  .card {
+    @apply rounded-2xl border border-brand-border bg-white shadow-soft;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-brand-border bg-white px-3.5 py-2.5 text-sm text-brand-ink placeholder:text-gray-400 focus:border-brand-deep focus:outline-none focus:ring-2 focus:ring-brand-leaf/30 transition-colors;
+  }
+  .label-field {
+    @apply block text-xs font-semibold uppercase tracking-wide text-gray-600 mb-1.5;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f0ece0;
+}
+::-webkit-scrollbar-thumb {
+  background: #c8c1ae;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #14532d;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+}
+
+html[lang='kn'] body,
+html[lang='kn'] h1,
+html[lang='kn'] h2,
+html[lang='kn'] h3,
+html[lang='kn'] h4,
+html[lang='kn'] h5 {
+  font-family: 'Noto Sans Kannada', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+/* Dark mode theme overrides */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0b1410;
+  color: #f3f4f6;
+}
+
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark h5 {
+  color: #f9fafb;
+}
+
+html.dark .card {
+  background-color: #122019;
+  border-color: #21382c;
+}
+
+html.dark .input-field {
+  background-color: #0f1b15;
+  border-color: #254032;
+  color: #f3f4f6;
+}
+
+html.dark .input-field::placeholder {
+  color: #6b7280;
+}
+
+html.dark .label-field {
+  color: #cbd5e1;
+}
+
+html.dark .btn-secondary {
+  background-color: #16281f;
+  border-color: #284536;
+  color: #f3f4f6;
+}
+
+html.dark .btn-secondary:hover {
+  background-color: #1d3428;
+}
+
+html.dark .btn-danger {
+  background-color: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+}
+
+html.dark .btn-danger:hover {
+  background-color: rgba(239, 68, 68, 0.25);
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/95 {
+  background-color: #122019;
+}
+
+html.dark .bg-brand-cream,
+html.dark .bg-brand-cream\/70,
+html.dark .bg-brand-cream\/60,
+html.dark .bg-brand-cream\/40,
+html.dark .bg-brand-cream\/80,
+html.dark .bg-brand-creamDark,
+html.dark .bg-brand-creamDark\/60,
+html.dark .bg-gray-50,
+html.dark .bg-gray-100 {
+  background-color: #0e1913;
+}
+
+html.dark .border-brand-border,
+html.dark .border-brand-border\/70,
+html.dark .border-brand-border\/60,
+html.dark .border-gray-200 {
+  border-color: #21382c;
+}
+
+html.dark .text-brand-ink {
+  color: #f3f4f6;
+}
+
+html.dark .text-brand-deep {
+  color: #4ade80;
+}
+
+html.dark .text-brand-mid {
+  color: #22c55e;
+}
+
+html.dark .text-gray-700,
+html.dark .text-gray-600 {
+  color: #d1d5db;
+}
+
+html.dark .text-gray-500,
+html.dark .text-gray-400 {
+  color: #9ca3af;
+}
+
+/* Semantic status colors & badges in dark mode */
+html.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.35);
+}
+html.dark .text-emerald-700,
+html.dark .text-emerald-800 {
+  color: #6ee7b7;
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/40,
+html.dark .bg-amber-50\/80,
+html.dark .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.35);
+}
+html.dark .text-amber-600,
+html.dark .text-amber-700,
+html.dark .text-amber-800,
+html.dark .text-amber-900 {
+  color: #fcd34d;
+}
+
+html.dark .bg-blue-50,
+html.dark .bg-blue-100 {
+  background-color: rgba(59, 130, 246, 0.16);
+  border-color: rgba(96, 165, 250, 0.35);
+}
+html.dark .text-blue-800 {
+  color: #93c5fd;
+}
+
+html.dark .bg-red-50,
+html.dark .bg-red-100 {
+  background-color: rgba(239, 68, 68, 0.16);
+  border-color: rgba(248, 113, 113, 0.35);
+}
+html.dark .text-red-600,
+html.dark .text-red-700 {
+  color: #fca5a5;
+}
+
+html.dark .bg-purple-50 {
+  background-color: rgba(168, 85, 247, 0.16);
+  border-color: rgba(192, 132, 252, 0.35);
+}
+html.dark .text-purple-800 {
+  color: #d8b4fe;
+}
+
+html.dark .bg-teal-50 {
+  background-color: rgba(20, 184, 166, 0.16);
+  border-color: rgba(45, 212, 191, 0.35);
+}
+html.dark .text-teal-800 {
+  color: #5eead4;
+}
+
+html.dark .bg-lime-50 {
+  background-color: rgba(132, 204, 22, 0.16);
+  border-color: rgba(163, 230, 53, 0.35);
+}
+html.dark .text-lime-800 {
+  color: #bef264;
+}
+
+html.dark .bg-brand-soft,
+html.dark .bg-brand-soft\/60 {
+  background-color: #173626;
+}
+
+html.dark .btn-primary {
+  background-color: #166534;
+  color: #ffffff;
+}
+
+html.dark .btn-primary:hover {
+  background-color: #15803d;
+}
+
+html.dark .bg-brand-deep.text-white,
+html.dark .bg-brand-deep .text-white {
+  color: #ffffff;
+}
+
+/* Recharts dark mode */
+html.dark .recharts-cartesian-axis-tick-value tspan {
+  fill: #d1d5db;
+}
+
+html.dark .recharts-cartesian-grid line {
+  stroke: #21382c;
+}
+
+html.dark .recharts-legend-item-text {
+  color: #e5e7eb !important;
+}
+
+html.dark .recharts-default-tooltip {
+  background-color: #122019 !important;
+  border-color: #284536 !important;
+  color: #f9fafb !important;
+}
+
